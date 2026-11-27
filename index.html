@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday – Fitness &amp; Beauty Lab</title>
+<meta property="og:title" content="Black Friday – Fitness & Beauty Lab">
+<meta property="og:description" content="+ prendi, − spendi. Apri la cartolina e scopri il tuo vantaggio!">
+<meta property="og:type" content="website">
+<meta name="description" content="+ prendi, − spendi. Apri la cartolina e scopri il tuo vantaggio!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#111111; --ink:#1b1b1b; --blue:#91c0d4; --blue-soft:#f2f8fb; --grey:#ececec; --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#0b0b0b;font-family:Montserrat,Arial,Helvetica,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;display:flex;justify-content:center;padding:20px 14px 40px}
+  .wrap{width:100%;max-width:420px}
+
+  /* ---------- BUSTA / COPERTINA ---------- */
+  .envelope{position:relative;background:var(--black);border-radius:22px;overflow:hidden;color:#fff;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid #2a2a2a}
+  .envelope .glow{position:absolute;inset:-40% -40% auto auto;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(145,192,212,.35),transparent 65%);pointer-events:none}
+  .cover{padding:42px 28px 34px;text-align:center;position:relative}
+  .brand{font-size:11px;letter-spacing:.32em;font-weight:600;color:#fff;opacity:.9}
+  .brand b{color:var(--blue);font-weight:800}
+  .tag{display:inline-block;margin-top:26px;font-size:11px;letter-spacing:.3em;color:var(--blue);font-weight:600}
+  h1{font-size:54px;line-height:.92;font-weight:900;letter-spacing:-.01em;margin-top:12px}
+  h1 span{display:block}
+  .sub{margin-top:16px;font-size:15px;opacity:.85}
+  .ribbon{margin:26px auto 0;display:inline-block;border:2px solid var(--blue);padding:12px 22px;font-weight:800;font-size:20px}
+  .ribbon .plus{color:#fff}.ribbon .minus{color:var(--blue)}
+  .open-btn{margin-top:30px;width:100%;border:0;border-radius:999px;padding:16px;font:800 15px Montserrat,Arial;letter-spacing:.06em;
+    background:var(--blue);color:var(--black);cursor:pointer;transition:transform .15s}
+  .open-btn:active{transform:scale(.97)}
+  .hint{margin-top:12px;font-size:12px;opacity:.55}
+  .pulse{animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(145,192,212,.6)}50%{box-shadow:0 0 0 12px rgba(145,192,212,0)}}
+
+  /* ---------- CONTENUTO ---------- */
+  .content{display:none;background:#fff;border-radius:22px;overflow:hidden;margin-top:-6px}
+  .content.show{display:block;animation:rise .6s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  section{padding:28px 24px}
+  section + section{border-top:1px solid var(--grey)}
+  h2{font-size:13px;letter-spacing:.22em;font-weight:800;color:var(--black);text-transform:uppercase}
+  h3{font-size:24px;font-weight:900;line-height:1.1;color:var(--black)}
+  p{font-size:15px;line-height:1.55;margin-top:12px;color:#333}
+  strong{color:var(--black)}
+
+  /* Gratta e scopri */
+  .scratch{position:relative;margin-top:16px;height:150px;border-radius:16px;overflow:hidden;background:var(--black);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;user-select:none;touch-action:none}
+  .scratch .prize{font-size:34px;font-weight:900}
+  .scratch .prize .minus{color:var(--blue)}
+  .scratch .prize-sub{font-size:13px;opacity:.8;margin-top:6px}
+  .scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+  .scratch-note{font-size:12px;color:#777;margin-top:8px;text-align:center}
+
+  /* Scelta formula */
+  .switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--grey);border-radius:999px;padding:5px;margin-top:16px}
+  .switch button{border:0;background:transparent;border-radius:999px;padding:12px 8px;font:700 14px Montserrat,Arial;cursor:pointer;color:#555}
+  .switch button.active{background:var(--black);color:#fff}
+  .panel{margin-top:16px;background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:12px;padding:18px}
+  .panel h4{font-size:20px;font-weight:900;color:var(--black)}
+  .panel ul{list-style:none;margin-top:10px}
+  .panel li{font-size:14px;line-height:1.45;padding:6px 0 6px 26px;position:relative;color:#333}
+  .panel li:before{content:"";position:absolute;left:0;top:10px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+  .people{display:flex;gap:6px;margin-top:12px;align-items:flex-end}
+  .people i{display:block;width:18px;height:30px;border-radius:9px 9px 4px 4px;background:#c9dde6}
+  .people i.pt{background:var(--black);height:36px}
+  .people small{font-size:11px;color:#555;margin-left:6px}
+
+  /* Slider vantaggio */
+  .meter{margin-top:18px}
+  input[type=range]{width:100%;accent-color:var(--black);height:28px}
+  .scale{display:flex;justify-content:space-between;font-size:11px;color:#777;margin-top:2px}
+  .bar{margin-top:14px;height:16px;border-radius:999px;background:var(--grey);overflow:hidden}
+  .bar div{height:100%;width:20%;background:linear-gradient(90deg,var(--blue),#3f8fb0);transition:width .35s ease}
+  .meter-label{margin-top:10px;font-size:15px;font-weight:700;color:var(--black);min-height:44px}
+
+  /* CTA */
+  .cta{background:var(--black);color:#fff;text-align:center}
+  .cta h2{color:var(--blue)}
+  .cta h3{color:#fff;margin-top:10px}
+  .cta p{color:#ddd}
+  .btn{display:block;width:100%;text-decoration:none;border-radius:999px;padding:16px;font:800 15px Montserrat,Arial;letter-spacing:.04em;margin-top:14px;text-align:center}
+  .btn.primary{background:var(--blue);color:var(--black)}
+  .btn.ghost{border:2px solid #fff;color:#fff}
+  .contacts{margin-top:22px;font-size:13px;line-height:1.7;color:#cfcfcf}
+  .contacts a{color:#fff}
+  .limited{margin-top:18px;font-size:12px;letter-spacing:.12em;color:var(--blue);text-transform:uppercase;font-weight:700}
+  .motto{padding:26px 24px 30px;text-align:center;background:var(--blue-soft)}
+  .motto p{margin:0;font-size:15px;color:var(--black)}
+  .motto p+p{font-weight:800}
+  .motto .place{font-size:11px;letter-spacing:.2em;color:#555;margin-top:12px;text-transform:uppercase}
+  .replay{display:block;margin:18px auto 0;background:none;border:0;color:#888;font:600 12px Montserrat,Arial;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- COPERTINA -->
+  <div class="envelope" id="envelope">
+    <div class="glow"></div>
+    <div class="cover">
+      <div class="brand">FITNESS <b>&amp;</b> BEAUTY LAB</div>
+      <div class="tag">OFFERTA A TEMPO LIMITATO</div>
+      <h1><span>BLACK</span><span>FRIDAY</span></h1>
+      <div class="sub">Scopri un modo diverso di allenarti.</div>
+      <div class="ribbon"><span class="plus">+ prendi,</span> <span class="minus">− spendi</span></div>
+      <button class="open-btn pulse" id="openBtn">APRI LA CARTOLINA</button>
+      <div class="hint" id="hint">Tocca per scoprire il tuo vantaggio</div>
+    </div>
+  </div>
+
+  <!-- CONTENUTO -->
+  <div class="content" id="content">
+
+    <section>
+      <h2>Gratta e scopri</h2>
+      <p>Passa il dito sul riquadro per scoprire il vantaggio Black Friday.</p>
+      <div class="scratch" id="scratch">
+        <div class="prize"><span>+ prendi,</span> <span class="minus">− spendi</span></div>
+        <div class="prize-sub">Più allenamenti scegli, maggiore è il vantaggio</div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div class="scratch-note" id="scratchNote">Gratta qui sopra</div>
+    </section>
+
+    <section>
+      <h3>Le palestre affollate non fanno per te?</h3>
+      <p>Vuoi allenarti con la sicurezza di avere un professionista che ti segue davvero. Al <strong>Fitness &amp; Beauty Lab</strong> sei tu a scegliere come.</p>
+
+      <div class="switch" role="tablist">
+        <button class="active" data-tab="small" role="tab" aria-selected="true">Small Group</button>
+        <button data-tab="one" role="tab" aria-selected="false">One to One</button>
+      </div>
+
+      <div class="panel" id="panel-small">
+        <h4>Small Group Training</h4>
+        <div class="people" aria-hidden="true"><i></i><i></i><i class="pt"></i><i></i><i></i><small>pochi partecipanti + il tuo PT</small></div>
+        <ul>
+          <li>Pochissime persone, in un ambiente riservato</li>
+          <li>Un Personal Trainer presente per tutto l’allenamento: ti guida, ti corregge, ti aiuta a lavorare sui tuoi obiettivi</li>
+          <li>La qualità del personal training a un prezzo più conveniente</li>
+        </ul>
+      </div>
+      <div class="panel" id="panel-one" hidden>
+        <h4>One to One</h4>
+        <div class="people" aria-hidden="true"><i></i><i class="pt"></i><small>solo tu + il tuo PT</small></div>
+        <ul>
+          <li>Un professionista interamente dedicato a te</li>
+          <li>Un percorso costruito sui tuoi obiettivi</li>
+          <li>Massima attenzione in ogni singolo allenamento</li>
+        </ul>
+      </div>
+      <p style="font-size:14px">Due esperienze diverse, la stessa filosofia: <strong>allenarsi bene significa essere seguiti davvero.</strong></p>
+    </section>
+
+    <section>
+      <h2>+ prendi, − spendi</h2>
+      <p>Sposta il cursore: più allenamenti scegli, maggiore sarà il vantaggio.</p>
+      <div class="meter">
+        <input type="range" id="range" min="1" max="5" step="1" value="1" aria-label="Quanti allenamenti">
+        <div class="scale"><span>Pochi allenamenti</span><span>Tanti allenamenti</span></div>
+        <div class="bar"><div id="barFill"></div></div>
+        <div class="meter-label" id="meterLabel"></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Questo Black Friday</h2>
+      <h3>Investi sul tuo benessere</h3>
+      <p>Inizia il tuo percorso Small Group o One to One con le condizioni dedicate al Black Friday.</p>
+      <a class="btn primary" id="waBtn" href="https://wa.me/393492308803?text=Ciao%21%20Vorrei%20prenotare%20la%20mia%20prova%20Black%20Friday%20al%20Fitness%20%26%20Beauty%20Lab." target="_blank" rel="noopener">PRENOTA LA TUA PROVA</a>
+      <a class="btn ghost" href="https://lab.fitnessbeauty.it" target="_blank" rel="noopener">SCOPRI IL LAB</a>
+      <div class="limited">Offerta disponibile per un periodo limitato</div>
+      <div class="contacts">
+        Via Pace, 47 – 20017 Rho (MI)<br>
+        Tel. <a href="tel:+393492308803">349 230 8803</a><br>
+        <a href="mailto:prenotazioni@lab.fitnessbeauty.it">prenotazioni@lab.fitnessbeauty.it</a><br>
+        <a href="https://lab.fitnessbeauty.it" target="_blank" rel="noopener">lab.fitnessbeauty.it</a>
+      </div>
+    </section>
+
+    <div class="motto">
+      <p>Non promettiamo miracoli.</p>
+      <p>Li costruiamo con metodo.</p>
+      <div class="place">Fitness &amp; Beauty Lab – Rho</div>
+      <button class="replay" id="replay">Rivedi la cartolina</button>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  const openBtn=document.getElementById('openBtn');
+  const content=document.getElementById('content');
+  const hint=document.getElementById('hint');
+
+  openBtn.addEventListener('click',()=>{
+    content.classList.add('show');
+    openBtn.classList.remove('pulse');
+    openBtn.textContent='CARTOLINA APERTA ↓';
+    hint.textContent='Scorri per scoprire tutto';
+    setTimeout(()=>{content.scrollIntoView({behavior:'smooth',block:'start'});initScratch();},120);
+  });
+  document.getElementById('replay').addEventListener('click',()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* Gratta e scopri */
+  let scratchReady=false;
+  function initScratch(){
+    if(scratchReady) return; scratchReady=true;
+    const box=document.getElementById('scratch');
+    const c=document.getElementById('scratchCanvas');
+    const note=document.getElementById('scratchNote');
+    const dpr=window.devicePixelRatio||1;
+    const w=box.clientWidth,h=box.clientHeight;
+    c.width=w*dpr;c.height=h*dpr;
+    const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+    const g=ctx.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,'#91c0d4');g.addColorStop(.5,'#c8e0ea');g.addColorStop(1,'#7fb2c8');
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='rgba(17,17,17,.75)';ctx.font='800 18px Montserrat, Arial';ctx.textAlign='center';
+    ctx.fillText('GRATTA QUI',w/2,h/2-4);
+    ctx.font='600 12px Montserrat, Arial';ctx.fillText('★ Black Friday ★',w/2,h/2+18);
+    ctx.globalCompositeOperation='destination-out';
+    let down=false,done=false,moves=0;
+    const pos=e=>{const r=c.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return[p.clientX-r.left,p.clientY-r.top]};
+    const draw=e=>{if(!down||done)return;e.preventDefault();const[x,y]=pos(e);ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();
+      if(++moves%12===0)check();};
+    function check(){
+      const d=ctx.getImageData(0,0,c.width,c.height).data;let clear=0;
+      for(let i=3;i<d.length;i+=64){if(d[i]===0)clear++;}
+      if(clear/(d.length/64)>0.45)reveal();
+    }
+    function reveal(){done=true;c.style.transition='opacity .5s';c.style.opacity='0';setTimeout(()=>c.remove(),550);
+      note.textContent='Più allenamenti scegli, maggiore sarà il vantaggio!';note.style.color='#111';note.style.fontWeight='700';}
+    c.addEventListener('mousedown',e=>{down=true;draw(e)});c.addEventListener('touchstart',e=>{down=true;draw(e)},{passive:false});
+    window.addEventListener('mouseup',()=>down=false);window.addEventListener('touchend',()=>down=false);
+    c.addEventListener('mousemove',draw);c.addEventListener('touchmove',draw,{passive:false});
+    c.addEventListener('dblclick',reveal);
+  }
+
+  /* Small Group / One to One */
+  document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.switch button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b)});
+    document.getElementById('panel-small').hidden=b.dataset.tab!=='small';
+    document.getElementById('panel-one').hidden=b.dataset.tab!=='one';
+  }));
+
+  /* Slider vantaggio (illustrativo, senza cifre) */
+  const range=document.getElementById('range'),fill=document.getElementById('barFill'),label=document.getElementById('meterLabel');
+  const msgs=['Inizia a muoverti: il primo passo conta.','Più costanza, più risultati.','Il vantaggio cresce con te.','Ottimo: un percorso continuativo e seguito davvero.','Massimo vantaggio Black Friday!'];
+  function upd(){const v=+range.value;fill.style.width=(v*20)+'%';label.textContent=msgs[v-1];}
+  range.addEventListener('input',upd);upd();
+})();
+</script>
+</body>
+</html>
